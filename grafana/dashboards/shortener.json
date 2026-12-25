@@ -28,7 +28,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (route) (rate(http_request_duration_seconds_sum[1m]))",
+          "expr": "sum by (route) (rate(http_request_duration_seconds_sum[1m])) / sum by (route) (rate(http_request_duration_seconds_count[1m]))",
           "legendFormat": "{{route}}"
         }
       ]
